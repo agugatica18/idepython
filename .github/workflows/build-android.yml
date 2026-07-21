@@ -17,7 +17,7 @@ jobs:
     - name: Configurar Node.js
       uses: actions/setup-node@v4
       with:
-        node-version: '20'
+        node-version: '22'
         cache: 'npm'
 
     - name: Instalar dependencias
@@ -35,12 +35,15 @@ jobs:
         distribution: 'temurin'
         java-version: '17'
 
+    - name: Dar permisos de ejecución a Gradle
+      run: chmod +x android/gradlew
+
     - name: Configurar Gradle
       uses: gradle/actions/setup-gradle@v3
 
     - name: Compilar APK (Debug)
       working-directory: ./android
-      run: bash ./gradlew assembleDebug
+      run: ./gradlew assembleDebug
 
     - name: Subir archivo APK
       uses: actions/upload-artifact@v4

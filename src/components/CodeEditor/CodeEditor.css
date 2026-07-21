@@ -1,0 +1,31 @@
+/* ── CodeEditor ── */
+
+.code-editor {
+  flex: 1 1 0;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--border-primary);
+  overflow: hidden;
+}
+
+.code-editor__container {
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Ensure CodeMirror fills the container */
+.code-editor__container .cm-editor {
+  height: 100%;
+}
+
+.code-editor__container .cm-scroller {
+  overflow: auto !important;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .code-editor__container .cm-editor {
+    font-size: 13px;
+  }
+}

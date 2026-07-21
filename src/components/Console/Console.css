@@ -1,0 +1,161 @@
+/* ── Console ── */
+
+.console {
+  flex: 1 1 0;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.console__header {
+  display: flex;
+  align-items: center;
+  padding: var(--space-xs) var(--space-md);
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.console__title {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.console__output {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-md);
+  background-color: var(--bg-primary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  line-height: 1.7;
+}
+
+/* Empty state */
+.console__empty {
+  color: var(--text-muted);
+  font-style: italic;
+  font-family: var(--font-ui);
+  font-size: var(--font-size-sm);
+}
+
+/* ── Message types ── */
+
+.console__line {
+  white-space: pre-wrap;
+  word-break: break-word;
+  padding: 1px 0;
+}
+
+/* Normal output */
+.console__line--output {
+  color: var(--text-primary);
+}
+
+/* Error output */
+.console__line--error {
+  color: var(--accent-red);
+  background: var(--accent-red-bg);
+  padding: 2px var(--space-xs);
+  border-radius: 2px;
+  border-left: 3px solid var(--accent-red);
+  margin: 2px 0;
+}
+
+/* System messages */
+.console__line--system {
+  color: var(--accent-blue);
+  background: var(--accent-blue-bg);
+  padding: 2px var(--space-xs);
+  border-radius: 2px;
+  font-style: italic;
+  font-size: var(--font-size-xs);
+}
+
+/* Input echo — shows what the user typed */
+.console__line--input-echo {
+  color: var(--accent-yellow);
+}
+
+/* ── Input form ── */
+
+.console__input-form {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+  padding: var(--space-sm);
+  background: rgba(88, 166, 255, 0.06);
+  border: 1px solid var(--accent-blue);
+  border-radius: var(--radius-sm);
+  animation: input-appear 0.2s ease-out;
+}
+
+.console__input-prompt {
+  color: var(--accent-blue);
+  white-space: pre;
+  flex-shrink: 0;
+}
+
+.console__input-caret {
+  color: var(--accent-green);
+  font-weight: bold;
+  font-size: var(--font-size-lg);
+  flex-shrink: 0;
+  animation: blink-caret 1s step-end infinite;
+}
+
+.console__input-field {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  min-width: 0;
+  padding: 2px 0;
+}
+
+.console__input-field::placeholder {
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+/* ── Animations ── */
+
+@keyframes input-appear {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blink-caret {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ── Mobile ── */
+@media (max-width: 600px) {
+  .console__output {
+    padding: var(--space-sm);
+    font-size: 12px;
+  }
+
+  .console__input-form {
+    padding: var(--space-sm);
+  }
+
+  .console__input-field {
+    font-size: 14px; /* Larger for mobile typing comfort */
+  }
+}

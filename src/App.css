@@ -1,0 +1,128 @@
+/* ── App Layout ── */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  max-width: var(--max-app-width);
+  margin: 0 auto;
+  background-color: var(--bg-primary);
+  overflow: hidden;
+}
+
+/* On desktop, add subtle side borders for contained feel */
+@media (min-width: 901px) {
+  .app {
+    border-left: 1px solid var(--border-primary);
+    border-right: 1px solid var(--border-primary);
+  }
+}
+
+/* ── Header ── */
+
+.app__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-md);
+  height: var(--header-height);
+  min-height: var(--header-height);
+  background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
+  border-bottom: 1px solid var(--border-primary);
+  flex-shrink: 0;
+}
+
+.app__header-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.app__header-icon {
+  font-size: var(--font-size-xl);
+  line-height: 1;
+}
+
+.app__header-title {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-primary);
+  background: linear-gradient(135deg, #58a6ff, #3fb950);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Status indicator ── */
+
+.app__status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.app__status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--text-muted);
+  transition: background-color var(--transition-base);
+  flex-shrink: 0;
+}
+
+.app__status--ready .app__status-dot {
+  background-color: var(--accent-green);
+  box-shadow: 0 0 8px var(--accent-green-glow);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.app__status-text {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.app__status--ready .app__status-text {
+  color: var(--accent-green);
+}
+
+/* Loading state */
+.app__status--loading .app__status-dot {
+  background-color: var(--accent-yellow);
+  animation: pulse-dot-loading 1s ease-in-out infinite;
+}
+
+.app__status--loading .app__status-text {
+  color: var(--accent-yellow);
+}
+
+@keyframes pulse-dot-loading {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* ── Pulse animation for status dot ── */
+
+@keyframes pulse-dot {
+  0%, 100% {
+    box-shadow: 0 0 4px var(--accent-green-glow);
+  }
+  50% {
+    box-shadow: 0 0 12px var(--accent-green-glow);
+  }
+}
+
+/* ── Mobile ── */
+
+@media (max-width: 600px) {
+  .app__header {
+    padding: 0 var(--space-sm);
+  }
+
+  .app__header-title {
+    font-size: var(--font-size-sm);
+    letter-spacing: 0.08em;
+  }
+}
